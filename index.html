@@ -184,6 +184,26 @@ html{scroll-padding-top:148px}
 #uvContainer iframe{width:100%;height:clamp(450px,72vh,780px);border:1px solid #d7e5dd;border-radius:14px}
 #uvNote{font-size:14px}
 #uvJump{display:inline-block;color:#006b43;text-decoration:underline;text-underline-offset:3px;font-size:14px;font-weight:600;margin-bottom:16px}
+#metodo{width:min(780px,95vw);max-height:88dvh;padding:0;overflow:auto;scroll-padding-top:86px;color:#183b30}
+.metaHead{position:sticky;top:0;background:white;z-index:2;padding:15px 5%;border-bottom:1px solid #d9e6df}
+#metContent{padding:16px 5% 28px;overflow-wrap:anywhere}
+#metodo h3{color:#005c3d;margin:24px 0 8px;font-size:18px}
+#metodo p{color:#334b40;margin:8px 0 14px}
+#metodo a{color:#006744}
+.metaNav{display:flex;gap:8px;flex-wrap:wrap}
+#metodo table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+#metodo caption{text-align:left;margin:6px 0;font-weight:600}
+#metodo th,#metodo td{padding:7px 4px;border-bottom:1px solid #dcebe1;text-align:right}
+#metodo th:first-child{text-align:left}
+#metodo thead,.formula,.uspData{background:#edf8f1}
+.formula{border-left:4px solid #00884c;padding:14px 17px;line-height:1.55}
+#citation h3{margin-top:0}
+#metodo .metaInfo{font-size:14px}
+#refList p{line-height:1.25;text-align:left;margin:0 0 1.25em}
+.uspData{display:grid;grid-template-columns:repeat(4,1fr);border-radius:14px;margin:16px 0;padding:17px;gap:14px;font-size:14px}
+.uspData strong{display:block;font-size:21px;color:#005c3d}
+#urbverde .scope{font-size:14px;color:#435b52}
+@media(max-width:620px){.uspData{grid-template-columns:1fr 1fr}#metodo table{font-size:13px}.metaHead h2{font-size:17px}}
 </style>
 <header><div class="wrap bar"><a class="brand" href="#inicio"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#00884c" stroke-width="3" stroke-linecap="round"><path d="M3 24h34M7 30h26M13 36h14M20 4v4M7 10l3 3M33 10l-3 3M2 18l3 1M38 18l-3 1"/><path fill="#00a859" d="M10 24a10 10 0 0120 0Z"/></svg>Monitor de Calor</a>
 <nav><a href="#inicio">Visão geral</a><a href="#avisos">Avisos</a><a href="#saude">Saúde</a><a href="#mapa">Mapa térmico</a><a href="#previsao">Previsão</a><a href="#romeiro">Romeiro</a></nav><button onclick="document.querySelector('dialog').showModal()"><i data-lucide="info"></i>Fontes</button></div></header>
@@ -216,19 +236,52 @@ html{scroll-padding-top:148px}
 <p>Estimativas por região do município. Os pontos indicam coordenadas consultadas no modelo, sem sensores locais.</p><a id="uvJump" href="#urbverde">Consultar ilhas de calor por ano · UrbVerde</a><div class="geo"><div id="map"></div><div id="points"></div></div></section>
 <section id="urbverde" aria-labelledby="urbTitle">
 <div class="line"><h2 id="urbTitle">Ilhas de calor de superfície</h2><strong>UrbVerde · IAU-USP</strong></div>
-<p>Compare áreas da cidade com a mediana da temperatura de superfície do município no ano selecionado. A série da UrbVerde usa imagens Landsat de 2014 a 2025. A temperatura do ar atual aparece no mapa acima.</p>
-<div class="uvLegend"><span>Mais fria</span><span>Mediana · 0 °C</span><span>Mais quente</span></div>
+<div class="uspData"><div><strong>2014–2025</strong>12 anos de análise</div><div><strong>≈ 5.200</strong>municípios na primeira etapa</div><div><strong>30 m</strong>grade do produto</div><div><strong>Landsat 8 e 9</strong>satélites de origem</div></div>
+<p class="scope"><b>Base nacional da USP.</b> Os números descrevem a abrangência do projeto. A cobertura de Canindé ainda não foi confirmada (Universidade de São Paulo, 2026; UrbVerde, [2026?]).</p>
+<p>O mapa compara cada superfície com a mediana municipal do mesmo ano. Por exemplo, +2 °C indica uma superfície dois graus acima dessa referência. É um exemplo de leitura, sem relação direta com a temperatura do ar.</p>
+<div class="uvLegend"><span>−5 °C · Fria</span><span>0 °C · Mediana</span><span>+5 °C · Quente</span></div>
 <div class="uvControls"><label for="uvYear">Ano</label><select id="uvYear"><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option></select>
 <button type="button" id="uvOpen" aria-expanded="false" aria-controls="uvContainer">Ver mapa da USP</button>
 <a id="uvExternal" target="_blank" rel="noopener noreferrer" href="https://urbverde.iau.usp.br/mapa?code=2302800&amp;viewMode=map&amp;type=city&amp;year=2025&amp;category=climate&amp;layer=surface_temp&amp;scale=intraurbana#@-4.358,-39.312,13z,0b,0p">Abrir em outra aba</a></div>
 <div id="uvContainer" hidden></div>
-<p id="uvNote">Consulta externa. Confira se o mapa mostra Canindé (CE), o ano escolhido e a camada “Ilhas de calor urbano de superfície”. A cobertura local ainda não foi confirmada. Áreas sem dados não representam 0 °C.</p>
-<div class="refs"><a href="https://www.iau.usp.br/institucional/historico-de-noticias-do-instituto/urbverde-lanca-base-nacional-de-dados-sobre-ilhas-de-calor-urbanas/" target="_blank" rel="noopener">Sobre a base de dados da USP</a><a href="https://urbverde.iau.usp.br/mapa" target="_blank" rel="noopener">Mapa geral da UrbVerde</a></div>
+<p id="uvNote">Consulta externa. Confira se o mapa mostra Canindé (CE), o ano escolhido e a camada “Ilhas de calor urbano de superfície”. Áreas sem dados não representam 0 °C.</p>
+<div class="refs"><a href="https://www.iau.usp.br/institucional/historico-de-noticias-do-instituto/urbverde-lanca-base-nacional-de-dados-sobre-ilhas-de-calor-urbanas/" target="_blank" rel="noopener">Sobre a base de dados da USP</a><a href="https://urbverde.iau.usp.br/mapa" target="_blank" rel="noopener">Mapa geral da UrbVerde</a><a href="https://urbverde.iau.usp.br/" target="_blank" rel="noopener">Mari · Assistente da UrbVerde</a></div>
 </section>
 <section id="romeiro"><h2>Clima do romeiro</h2><p id="sun"></p><div id="walk"></div><p>Compare os horários de hoje pelo calor e pela exposição ao sol. Os valores são previsões para a sede municipal.</p></section>
 <section><h2>Monitoramento ambiental</h2><p>Consulte os painéis oficiais e selecione Canindé, no Ceará.</p><div id="links"></div></section>
 <footer>Monitor de Calor · Canindé, Ceará <a href="https://open-meteo.com/" target="_blank" rel="noopener">Dados meteorológicos por Open-Meteo</a></footer></main>
-<dialog><div class="line"><h2>Fontes e metodologia</h2><button onclick="this.closest('dialog').close()" aria-label="Fechar"><i data-lucide="x"></i></button></div><p><a href="https://open-meteo.com/en/docs">Open-Meteo</a> · Dados de modelos meteorológicos, sob licença CC BY 4.0. A página consulta a API a cada 15 minutos. Todos os horários seguem o fuso de Fortaleza.</p><p>A temperatura do ar a 2 m e a sensação térmica são estimativas. O modelo pode usar a mesma célula para vários bairros. O mapa mostra cinco pontos de consulta dentro do limite do <a href="https://servicodados.ibge.gov.br/api/docs/malhas?versao=3">IBGE</a>. Não há interpolação entre eles.</p><p>Os valores diários são mínimos e máximos previstos. A porcentagem de chuva indica probabilidade. Em caso de falha na atualização, a data do último registro fica visível.</p><p>O painel de avisos tenta consultar o INMET a cada 15 minutos pelo código IBGE de Canindé (2302800). A consulta à FUNCEME é manual. Confira sempre a validade nos canais oficiais.</p><p>A temperatura da superfície medida por satélite é uma variável diferente. Para pesquisá-la, consulte o <a href="https://www.usgs.gov/landsat-missions/landsat-surface-temperature">Landsat</a>.</p></dialog>
+<dialog aria-labelledby="metTitle" id="metodo"><div class="line metaHead"><h2 id="metTitle">Fontes e metodologia</h2><button onclick="this.closest('dialog').close()" aria-label="Fechar"><i data-lucide="x"></i></button></div>
+<div id="metContent">
+<div class="metaNav"><button onclick="document.getElementById('citation').scrollIntoView()">Como citar</button><button onclick="document.getElementById('bibliografia').scrollIntoView()">Referências</button></div>
+<h3>Área de estudo e pontos de consulta</h3>
+<p>O monitor representa o município de Canindé, Ceará, código 2302800. A malha municipal do Instituto Brasileiro de Geografia e Estatística (IBGE) delimita a área no mapa sobre a base OpenStreetMap. Os cinco pontos permitem comparar estimativas do modelo em diferentes partes do município, sem interpolação entre eles (IBGE, [202-]; OpenStreetMap Contributors, [202-]).</p>
+<table><caption>Coordenadas consultadas em graus decimais (WGS 84)</caption><thead><tr><th>Ponto</th><th>Latitude</th><th>Longitude</th></tr></thead><tbody id="metCoords"></tbody></table>
+<h3>Temperatura do ar e previsão</h3>
+<p>O painel principal, os gráficos e o CSV usam o ponto da sede. A API Open-Meteo seleciona os modelos disponíveis para cada localização. A temperatura e a umidade relativa referem-se a 2 m do solo. A sensação térmica considera também o vento, a umidade e a radiação solar (Open-Meteo, [202-]; Zippenfenig, 2023).</p>
+<p>Um ponto representa uma consulta ao modelo. Várias coordenadas podem compartilhar a mesma célula da grade. Os valores não permitem atribuir diferenças térmicas a ruas ou bairros. A probabilidade de chuva (%) indica a chance de ocorrência, enquanto o acumulado previsto (mm) expressa o volume por unidade de área.</p>
+<p>Os dados meteorológicos são disponibilizados sob licença <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. A página consulta a previsão de sete dias a cada 15 minutos enquanto aberta, no fuso de Fortaleza (UTC−3). Esse intervalo é o de consulta do site. Cada modelo tem seu próprio ciclo de atualização. Se a consulta falhar, confira a data do arquivo exibido. Para reproduzir uma análise, salve o CSV e registre a data e a hora da consulta.</p>
+<h3>Ilhas de calor de superfície</h3>
+<p>A UrbVerde estima contrastes térmicos nas áreas urbanas a partir de composições anuais do Landsat 8 e 9, Coleção 2, Nível 2. A grade do produto tem células de 30 m. A delimitação urbana considera os setores censitários de 2022, a distribuição de vias e edificações e uma faixa adicional de 200 m (UrbVerde, [2026?]).</p>
+<div class="formula"><strong>ΔT = T<sub>pixel</sub> − mediana(T<sub>município</sub>)</strong><br>As duas temperaturas de superfície se referem ao mesmo ano e ao recorte analisado pela UrbVerde.</div>
+<p>Um desvio positivo indica uma superfície mais quente que a mediana local. Um valor negativo indica uma superfície mais fria. O zero corresponde à mediana. A legenda de −5 a +5 °C admite valores além dos extremos. O desvio não mede a temperatura do ar nem a diferença entre a cidade e a zona rural (UrbVerde, [2026?]).</p>
+<p>O IAU-USP oferece mapas anuais e um produto de evolução temporal. A disponibilidade de dados de emissividade do ASTER GED condiciona a cobertura. O monitor solicita a abertura do mapa externo e não calcula estatísticas locais a partir de seus pixels (Universidade de São Paulo, 2026).</p>
+<h3>Avisos e orientações de saúde</h3>
+<p>O monitor consulta os avisos ativos do Instituto Nacional de Meteorologia (INMET) a cada 15 minutos e filtra o código municipal e o período de validade. Se a consulta falhar, o navegador pode manter o último aviso por até seis horas, respeitando seu término. Os comunicados da Fundação Cearense de Meteorologia e Recursos Hídricos (FUNCEME) exigem conferência manual. Uma falha de consulta não indica ausência de risco (INMET, [202-]; FUNCEME, [202-]).</p>
+<p>O painel de saúde resume as recomendações do Ministério da Saúde e do escritório europeu da Organização Mundial da Saúde (Brasil, [202-?]; World Health Organization, 2026). Os demais links de monitoramento ambiental são consultas externas.</p>
+<div id="citation" class="formula"><h3>Como citar o monitor</h3><p id="siteCite">MONITOR de calor de Canindé, CE. [S. l.]: goflerxd, 2026. Painel interativo. Disponível em: https://goflerxd.github.io/monitor-calor-caninde/. Acesso em: <span id="dateCite"></span>.</p><button id="copyCite">Copiar referência</button><small id="citeMsg" role="status"></small></div>
+<h3 id="bibliografia">Referências</h3>
+<p class="metaInfo">Citações pelo sistema autor-data (ABNT NBR 10520:2023). Referências organizadas segundo a ABNT NBR 6023:2025. Datas entre colchetes indicam estimativas. A data de acesso registra a consulta às fontes, inclusive à documentação indexada da UrbVerde.</p>
+<div id="refList"><p>BRASIL. Ministério da Saúde. <strong>Insolação</strong>. Brasília, DF: Ministério da Saúde, [202-?]. Disponível em: <a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/i/insolacao" target="_blank" rel="noopener">https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/i/insolacao</a>. Acesso em: 28 dez. 2026.</p>
+<p>FUNDAÇÃO CEARENSE DE METEOROLOGIA E RECURSOS HÍDRICOS. <strong>Notícias</strong>. Fortaleza: FUNCEME, [202-]. Disponível em: <a href="https://www.ce.gov.br/funceme/categoria/noticias/" target="_blank" rel="noopener">https://www.ce.gov.br/funceme/categoria/noticias/</a>. Acesso em: 28 dez. 2026.</p>
+<p>INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA. <strong>Malhas territoriais: Canindé (CE), 2302800</strong>. Rio de Janeiro: IBGE, [202-]. API de Malhas, v. 3, GeoJSON, qualidade intermediária. Disponível em: <a href="https://servicodados.ibge.gov.br/api/v3/malhas/municipios/2302800?formato=application/vnd.geo+json&qualidade=intermediaria" target="_blank" rel="noopener">https://servicodados.ibge.gov.br/api/v3/malhas/municipios/2302800?formato=application/vnd.geo+json&amp;qualidade=intermediaria</a>. Acesso em: 28 dez. 2026.</p>
+<p>INSTITUTO NACIONAL DE METEOROLOGIA. <strong>Avisos meteorológicos ativos</strong>. Brasília, DF: INMET, [202-]. Base de dados dinâmica. Disponível em: <a href="https://apiprevmet3.inmet.gov.br/avisos/ativos" target="_blank" rel="noopener">https://apiprevmet3.inmet.gov.br/avisos/ativos</a>. Acesso em: 28 dez. 2026.</p>
+<p>OPEN-METEO. <strong>Weather Forecast API</strong>. [S. l.]: Open-Meteo, [202-]. Documentação técnica. Disponível em: <a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener">https://open-meteo.com/en/docs</a>. Acesso em: 28 dez. 2026.</p>
+<p>OPENSTREETMAP CONTRIBUTORS. <strong>OpenStreetMap</strong>. [S. l.]: OpenStreetMap Foundation, [202-]. Base cartográfica colaborativa, ODbL. Disponível em: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">https://www.openstreetmap.org/copyright</a>. Acesso em: 28 dez. 2026.</p>
+<p>UNIVERSIDADE DE SÃO PAULO. Instituto de Arquitetura e Urbanismo. <strong>UrbVerde lança base nacional de dados sobre ilhas de calor urbanas</strong>. São Carlos: IAU-USP, 5 nov. 2026. Disponível em: <a href="https://www.iau.usp.br/institucional/historico-de-noticias-do-instituto/urbverde-lanca-base-nacional-de-dados-sobre-ilhas-de-calor-urbanas/" target="_blank" rel="noopener">https://www.iau.usp.br/institucional/historico-de-noticias-do-instituto/urbverde-lanca-base-nacional-de-dados-sobre-ilhas-de-calor-urbanas/</a>. Acesso em: 28 dez. 2026.</p>
+<p>URBVERDE. <strong>Ilhas de calor urbano de superfície</strong>. São Carlos: IAU-USP, [2026?]. Mapa interativo e nota metodológica, 2014–2025. Disponível em: <a href="https://urbverde.iau.usp.br/mapa" target="_blank" rel="noopener">https://urbverde.iau.usp.br/mapa</a>. Acesso em: 28 dez. 2026.</p>
+<p>WORLD HEALTH ORGANIZATION. Regional Office for Europe. <strong>#KeepCool in the heat</strong>. Copenhagen: WHO Regional Office for Europe, 8 June 2026. Disponível em: <a href="https://www.who.int/europe/news-room/fact-sheets/item/keepcool-in-the-heat" target="_blank" rel="noopener">https://www.who.int/europe/news-room/fact-sheets/item/keepcool-in-the-heat</a>. Acesso em: 28 dez. 2026.</p>
+<p>ZIPPENFENIG, Patrick. <strong>Open-Meteo.com Weather API</strong>. [S. l.]: Zenodo, 2023. Software. DOI: 10.5281/zenodo.7970649. Disponível em: <a href="https://doi.org/10.5281/zenodo.7970649" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.7970649</a>. Acesso em: 28 dez. 2026.</p></div>
+</div></dialog>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"></script><script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" crossorigin="anonymous" integrity="sha384-uTYyvsSSUZeaPhb5RbKlQa0zY/WpX/QHfvg2mczXyBQOpkWPEDy9lczyp+w7SKXu"></script>
 <!-- scene.js -->
 <script>
@@ -487,6 +540,20 @@ retry.onclick=check;check();setInterval(check,900000)
  year.onchange=render
  open.onclick=()=>{container.hidden=!container.hidden;render()}
  render()
+})()
+</script>
+<script>
+(()=>{
+const dialog=document.getElementById('metodo')
+document.getElementById('metCoords').innerHTML=coords.map(([a,b],i)=>'<tr><th scope="row">'+names[i]+'</th><td>'+a.toFixed(3).replace('.',',')+'</td><td>'+b.toFixed(3).replace('.',',')+'</td></tr>').join('')
+dialog.addEventListener('close',()=>{dialog.scrollTop=0;document.getElementById('citeMsg').textContent=''})
+const [dd,mm,yyyy]=new Date().toLocaleDateString('pt-BR',{timeZone:'America/Fortaleza'}).split('/')
+document.getElementById('dateCite').textContent=Number(dd)+' '+['jan.','fev.','mar.','abr.','maio','jun.','jul.','ago.','set.','out.','nov.','dez.'][Number(mm)-1]+' '+yyyy
+document.getElementById('copyCite').onclick=async()=>{
+ const msg=document.getElementById('citeMsg'),p=document.getElementById('siteCite')
+ try{await navigator.clipboard.writeText(p.textContent);msg.textContent='Referência copiada.'}
+ catch{const r=document.createRange();r.selectNodeContents(p);getSelection().removeAllRanges();getSelection().addRange(r);msg.textContent='Copie o texto selecionado.'}
+}
 })()
 </script>
 </html>
