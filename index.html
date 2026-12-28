@@ -174,6 +174,16 @@ html{scroll-padding-top:148px}
 .stats div:nth-child(3) svg{background:#fff6ce;color:#a87800}
 
 
+#urbverde .line strong{color:#006b43;font-size:14px}
+#urbverde .line{flex-wrap:wrap;gap:10px}
+.uvLegend{display:flex;justify-content:space-between;gap:4px;max-width:560px;position:relative;padding-top:15px;font-size:14px;font-weight:600}
+.uvLegend:before{content:"";position:absolute;inset:0 0 auto;height:9px;border-radius:10px;background:linear-gradient(90deg,#24549d,#8bc3eb,#eceee9,#f9a37a,#a62128)}
+.uvControls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:22px 0 16px;font-weight:600}
+#uvOpen{background:#006b43;color:white;border:1px solid #006b43}
+#uvExternal{font-size:14px;color:#006b43;text-decoration:underline;text-underline-offset:3px}
+#uvContainer iframe{width:100%;height:clamp(450px,72vh,780px);border:1px solid #d7e5dd;border-radius:14px}
+#uvNote{font-size:14px}
+#uvJump{display:inline-block;color:#006b43;text-decoration:underline;text-underline-offset:3px;font-size:14px;font-weight:600;margin-bottom:16px}
 </style>
 <header><div class="wrap bar"><a class="brand" href="#inicio"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#00884c" stroke-width="3" stroke-linecap="round"><path d="M3 24h34M7 30h26M13 36h14M20 4v4M7 10l3 3M33 10l-3 3M2 18l3 1M38 18l-3 1"/><path fill="#00a859" d="M10 24a10 10 0 0120 0Z"/></svg>Monitor de Calor</a>
 <nav><a href="#inicio">Visão geral</a><a href="#avisos">Avisos</a><a href="#saude">Saúde</a><a href="#mapa">Mapa térmico</a><a href="#previsao">Previsão</a><a href="#romeiro">Romeiro</a></nav><button onclick="document.querySelector('dialog').showModal()"><i data-lucide="info"></i>Fontes</button></div></header>
@@ -203,7 +213,18 @@ html{scroll-padding-top:148px}
 <div class="pair"><section id="previsao"><div class="line"><h2>Previsão por hora</h2><button id="csv" title="Baixar dados horários em CSV"><i data-lucide="download"></i>CSV</button></div><div id="tabs"></div><div id="plot"></div></section>
 <section id="week"><h2>Próximos 7 dias</h2><div id="days"></div></section></div>
 <section id="mapa"><div class="line"><h2>Mapa térmico</h2><select id="layer" aria-label="Variável no mapa"><option value="temperature_2m">Temperatura do ar</option><option value="apparent_temperature">Sensação térmica</option><option value="relative_humidity_2m">Umidade do ar</option></select></div>
-<p>Estimativas por região do município. Os pontos indicam coordenadas consultadas no modelo, sem sensores locais.</p><div class="geo"><div id="map"></div><div id="points"></div></div></section>
+<p>Estimativas por região do município. Os pontos indicam coordenadas consultadas no modelo, sem sensores locais.</p><a id="uvJump" href="#urbverde">Consultar ilhas de calor por ano · UrbVerde</a><div class="geo"><div id="map"></div><div id="points"></div></div></section>
+<section id="urbverde" aria-labelledby="urbTitle">
+<div class="line"><h2 id="urbTitle">Ilhas de calor de superfície</h2><strong>UrbVerde · IAU-USP</strong></div>
+<p>Compare áreas da cidade com a mediana da temperatura de superfície do município no ano selecionado. A série da UrbVerde usa imagens Landsat de 2014 a 2025. A temperatura do ar atual aparece no mapa acima.</p>
+<div class="uvLegend"><span>Mais fria</span><span>Mediana · 0 °C</span><span>Mais quente</span></div>
+<div class="uvControls"><label for="uvYear">Ano</label><select id="uvYear"><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option></select>
+<button type="button" id="uvOpen" aria-expanded="false" aria-controls="uvContainer">Ver mapa da USP</button>
+<a id="uvExternal" target="_blank" rel="noopener noreferrer" href="https://urbverde.iau.usp.br/mapa?code=2302800&amp;viewMode=map&amp;type=city&amp;year=2025&amp;category=climate&amp;layer=surface_temp&amp;scale=intraurbana#@-4.358,-39.312,13z,0b,0p">Abrir em outra aba</a></div>
+<div id="uvContainer" hidden></div>
+<p id="uvNote">Consulta externa. Confira se o mapa mostra Canindé (CE), o ano escolhido e a camada “Ilhas de calor urbano de superfície”. A cobertura local ainda não foi confirmada. Áreas sem dados não representam 0 °C.</p>
+<div class="refs"><a href="https://www.iau.usp.br/institucional/historico-de-noticias-do-instituto/urbverde-lanca-base-nacional-de-dados-sobre-ilhas-de-calor-urbanas/" target="_blank" rel="noopener">Sobre a base de dados da USP</a><a href="https://urbverde.iau.usp.br/mapa" target="_blank" rel="noopener">Mapa geral da UrbVerde</a></div>
+</section>
 <section id="romeiro"><h2>Clima do romeiro</h2><p id="sun"></p><div id="walk"></div><p>Compare os horários de hoje pelo calor e pela exposição ao sol. Os valores são previsões para a sede municipal.</p></section>
 <section><h2>Monitoramento ambiental</h2><p>Consulte os painéis oficiais e selecione Canindé, no Ceará.</p><div id="links"></div></section>
 <footer>Monitor de Calor · Canindé, Ceará <a href="https://open-meteo.com/" target="_blank" rel="noopener">Dados meteorológicos por Open-Meteo</a></footer></main>
@@ -442,5 +463,30 @@ async function check(){
 retry.onclick=check;check();setInterval(check,900000)
 })()
 
+</script>
+<script>
+(()=>{
+ const year=document.getElementById('uvYear'),open=document.getElementById('uvOpen'),external=document.getElementById('uvExternal'),container=document.getElementById('uvContainer')
+ const target=new URL(external.href)
+ function render(){
+  target.searchParams.set('year',year.value)
+  external.href=target.href
+  container.replaceChildren()
+  open.setAttribute('aria-expanded',String(!container.hidden))
+  open.textContent=container.hidden?'Ver mapa da USP':'Fechar mapa'
+  if(container.hidden)return
+  const hint=document.createElement('p')
+  hint.textContent='Consulta à UrbVerde para Canindé em '+year.value+'. Se o mapa não carregar, use “Abrir em outra aba”. O portal da USP pode estar indisponível ou restringir a exibição aqui.'
+  const frame=document.createElement('iframe')
+  frame.title='UrbVerde · Canindé, Ceará · '+year.value
+  frame.referrerPolicy='no-referrer'
+  frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-downloads')
+  frame.src=target.href
+  container.append(hint,frame)
+ }
+ year.onchange=render
+ open.onclick=()=>{container.hidden=!container.hidden;render()}
+ render()
+})()
 </script>
 </html>
