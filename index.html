@@ -1,4 +1,28 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Monitor de Calor | Canindé, CE</title>
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Monitor de Calor | Canindé, CE</title><script>
+const appearance=(()=>{
+ const root=document.documentElement, media=matchMedia('(prefers-color-scheme: dark)')
+ const key='monitor-caninde:tema'
+ let mode='auto'
+ function set(value){
+  mode=['dark','light'].includes(value)?value:'auto'
+  root.dataset.theme=mode==='auto'?(media.matches?'dark':'light'):mode
+  const field=document.getElementById('theme')
+  if(field)field.value=mode
+ }
+ try{set(localStorage.getItem(key))}catch{set('auto')}
+ media.addEventListener('change',()=>{if(mode==='auto')set(mode)})
+ window.addEventListener('storage',e=>{if(e.key===key||e.key===null)set(e.newValue)})
+ return field=>{
+  field.value=mode
+  field.addEventListener('change',()=>{
+   set(field.value)
+   try{localStorage.setItem(key,mode)}catch{}
+  })
+ }
+})()
+</script>
+<style>html[data-theme="dark"]{color-scheme:dark;background:#0d171a}</style>
+
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;display=swap">
 <style>
 *{box-sizing:border-box}
@@ -204,9 +228,67 @@ html{scroll-padding-top:148px}
 .uspData strong{display:block;font-size:21px;color:#005c3d}
 #urbverde .scope{font-size:14px;color:#435b52}
 @media(max-width:620px){.uspData{grid-template-columns:1fr 1fr}#metodo table{font-size:13px}.metaHead h2{font-size:17px}}
+
+/* Preferências de leitura */
+.tools{display:flex;gap:8px;align-items:center}
+.tools button,.themeLabel{height:40px;border:1px solid #bcdac8;border-radius:10px;color:#006a41;font-size:14px;font-weight:600}
+.themeLabel{position:relative;display:flex;align-items:center;gap:6px;padding:0 11px;cursor:pointer}
+.themeLabel select{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.themeLabel svg{pointer-events:none}
+.themeLabel:focus-within,:focus-visible{outline:3px solid #007444;outline-offset:3px}
+#nightIcon,[data-theme=dark] #dayIcon{display:none}
+[data-theme=dark] #nightIcon{display:block}
+@media(min-width:861px) and (max-width:1160px){nav{gap:10px}nav a{font-size:14px}.brand{font-size:18px;gap:4px}.brand svg{width:30px}.tools button,.themeLabel{padding:0 9px}}
+@media(max-width:1030px){.tools .toolText{display:none}.tools button,.themeLabel{width:40px;padding:0;justify-content:center}}
+@media(max-width:355px){.brand{font-size:17px}.tools{gap:4px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#sync:disabled svg,#retry:disabled svg{animation:none}}
+html[data-theme=dark]{--surface:#152326;--line:#33484a;--soft:#1c3133;--txt:#e3eeeb;--muted:#bfd0cd;--accent:#7adfb4;--curve:#61dbab;--feels:#b4df89;--humid:#87c7ff;--grid:#3e5354}
+[data-theme=dark] body{background:#0d171a;color:var(--txt)}
+[data-theme=dark] :is(header,section,.stats,dialog,.metaHead,button,select,.themeLabel){background:var(--surface);border-color:var(--line);color:var(--txt);box-shadow:none}
+[data-theme=dark] nav a{color:var(--muted)}
+[data-theme=dark] nav .active{border-color:var(--accent);color:var(--accent)}
+[data-theme=dark] :is(h1,h2,.stats strong,#walk strong,.tick b,#days b,#metodo){color:var(--txt)}
+[data-theme=dark] :is(.location,.stats div,p,footer,em,output,.tick small,#metodo p,#urbverde .scope,#tabs button,#days button,#points button){color:var(--muted)}
+[data-theme=dark] :is(.stats div,#date,#metodo td,#metodo th,#uvContainer iframe){border-color:var(--line)}
+[data-theme=dark] :is(.brand,.tools button,.themeLabel,h1 svg.lucide,.refs a,.notices h2 svg.lucide,#saude h2 svg.lucide,.care svg.lucide,#days svg,#points strong,#uvExternal,#uvJump,#urbverde .line strong,#metodo h3,#metodo a,.uspData strong){color:var(--accent)}
+[data-theme=dark] .brand svg{stroke:var(--accent)}
+[data-theme=dark] .brand path[fill]{fill:var(--accent)}
+[data-theme=dark] .hero{background:linear-gradient(115deg,#09352e,#184654)}
+[data-theme=dark] #scene{filter:brightness(.72) saturate(.72)}
+[data-theme=dark] #sky stop:first-child{stop-color:#122744}
+[data-theme=dark] #sky stop:last-child{stop-color:#42748b}
+[data-theme=dark] #scene [fill="#fff095"]{fill:#d7ebff}
+[data-theme=dark] #scene [fill="#fffef1"]{opacity:.2}
+[data-theme=dark] #scene [stroke="#10533e"]{opacity:.35}
+[data-theme=dark] .stars{display:inline}
+.stars{display:none}
+[data-theme=dark] #weather{color:#eff6f3}
+[data-theme=dark] .stats div svg.lucide{background:#1c3644;color:#94d1ff}
+[data-theme=dark] .stats div:nth-child(2) svg{background:#163c37;color:#80dccf}
+[data-theme=dark] .stats div:nth-child(3) svg{background:#393523;color:#f4d586}
+[data-theme=dark] .stats div:last-child svg{background:#302e49;color:#c5bdff}
+[data-theme=dark] :is(.detail,.care article,#walk div,#links a,.formula,.uspData,#metodo thead){background:var(--soft);color:var(--txt)}
+[data-theme=dark] .detail p{color:inherit}
+[data-theme=dark] .detail.warn{background:#39321d;color:#f9e6ac;border-color:#ecc248}
+[data-theme=dark] .detail.warn.orange{background:#422b1d;color:#ffdab6;border-color:#ff9953}
+[data-theme=dark] :is(.urgent,.detail.warn.red){background:#3b2229;color:#f8d9d9;border-color:#ff7878}
+[data-theme=dark] .urgent h3{color:#ffb4ab}
+[data-theme=dark] :is(#tabs button[aria-pressed=true],#days button[aria-pressed=true],#days button:hover,#points button:hover,#links a:hover,.themeLabel:hover,.tools button:hover){background:#24483f;color:#a7f4d3}
+[data-theme=dark] #days span{color:var(--humid)}
+[data-theme=dark] #plot .tick{background:none}
+[data-theme=dark] #plot .tick span:after{background:var(--surface)}
+[data-theme=dark] #map{background:#1a2b30}
+[data-theme=dark] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(1.4) contrast(.78) saturate(.65)}
+[data-theme=dark] .leaflet-overlay-pane path{stroke:#74eab5;fill:#49c793;fill-opacity:.15}
+[data-theme=dark] .marker{background:#145441;border-color:#87d2b7;color:#f2fffa}
+[data-theme=dark] #map :is(.leaflet-bar a,.leaflet-popup-content-wrapper,.leaflet-popup-tip,.leaflet-control-attribution){background:#17292d;color:#e1f3ee;border-color:var(--line)}
+[data-theme=dark] #map :is(.leaflet-control-attribution a,.leaflet-popup-close-button){color:var(--accent)}
+[data-theme=dark] #uvContainer iframe{filter:brightness(.76)}
+[data-theme=dark] :is(:focus-visible,.themeLabel:focus-within){outline-color:var(--accent)}
+[data-theme=dark] dialog::backdrop{background:#020808b8}
 </style>
 <header><div class="wrap bar"><a class="brand" href="#inicio"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#00884c" stroke-width="3" stroke-linecap="round"><path d="M3 24h34M7 30h26M13 36h14M20 4v4M7 10l3 3M33 10l-3 3M2 18l3 1M38 18l-3 1"/><path fill="#00a859" d="M10 24a10 10 0 0120 0Z"/></svg>Monitor de Calor</a>
-<nav><a href="#inicio">Visão geral</a><a href="#avisos">Avisos</a><a href="#saude">Saúde</a><a href="#mapa">Mapa térmico</a><a href="#previsao">Previsão</a><a href="#romeiro">Romeiro</a></nav><button onclick="document.querySelector('dialog').showModal()"><i data-lucide="info"></i>Fontes</button></div></header>
+<nav><a href="#inicio">Visão geral</a><a href="#avisos">Avisos</a><a href="#saude">Saúde</a><a href="#mapa">Mapa térmico</a><a href="#previsao">Previsão</a><a href="#romeiro">Romeiro</a></nav><div class="tools"><label class="themeLabel" title="Tema da página"><span id="dayIcon"><i data-lucide="moon"></i></span><span id="nightIcon"><i data-lucide="sun"></i></span><span class="toolText">Tema</span><select id="theme" aria-label="Tema da página"><option value="auto">Seguir o sistema</option><option value="light">Claro</option><option value="dark">Noturno</option></select></label><button aria-label="Fontes" title="Fontes e metodologia" onclick="document.querySelector('dialog').showModal()"><i data-lucide="info"></i><span class="toolText">Fontes</span></button></div></div></header><script>appearance(document.getElementById('theme'))</script>
 <main class="wrap" id="inicio">
 <div class="location"><h1><i data-lucide="map-pin"></i>Canindé, CE</h1><span id="date"></span><button id="sync" aria-label="Atualizar dados" onclick="update()"><span id="status" role="status">Consultando dados…</span><i data-lucide="refresh-cw"></i></button></div>
 <section class="hero"><div id="scene"></div><div id="weather"></div></section>
@@ -303,7 +385,7 @@ document.querySelector('#scene').innerHTML=`<svg viewBox="0 0 900 320" preserveA
 <path fill="#164838" d="M-7 46V33a6 6 0 0112 0v13ZM-7 88V71a6 6 0 0112 0v17Z"/><path stroke="#4e9260" stroke-width="5" d="M-20 18H20M-20 52H20M-19 97H19"/><circle cy="114" r="8" fill="#cbae54"/></g>
 <g id="cactus" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="10"><path d="M0 4V-95M0 -30Q-23 -30 -23 -49V-68M1 -51Q19 -51 19 -68V-81"/></g></defs>
 <path fill="url(#sky)" d="M0 0H900V320H0Z"/>
-<g fill="#fff095"><circle cx="498" cy="122" r="101" opacity=".18"/><circle cx="498" cy="122" r="83" opacity=".28"/><circle cx="498" cy="122" r="65"/></g>
+<g class="stars" fill="#dcecff"><circle cx="260" cy="9" r="1"/><circle cx="307" cy="38" r="1.8"/><circle cx="354" cy="67" r="1"/><circle cx="401" cy="96" r="1"/><circle cx="448" cy="15" r="1"/><circle cx="495" cy="44" r="1.8"/><circle cx="542" cy="73" r="1"/><circle cx="589" cy="102" r="1"/><circle cx="636" cy="21" r="1"/><circle cx="683" cy="50" r="1.8"/><circle cx="730" cy="79" r="1"/><circle cx="777" cy="108" r="1"/><circle cx="824" cy="27" r="1"/><circle cx="871" cy="56" r="1.8"/><circle cx="286" cy="85" r="1"/><circle cx="333" cy="114" r="1"/><circle cx="380" cy="33" r="1"/><circle cx="427" cy="62" r="1.8"/><circle cx="474" cy="91" r="1"/><circle cx="521" cy="10" r="1"/><circle cx="568" cy="39" r="1"/><circle cx="615" cy="68" r="1.8"/><circle cx="662" cy="97" r="1"/><circle cx="709" cy="16" r="1"/><circle cx="756" cy="45" r="1"/><circle cx="803" cy="74" r="1.8"/><circle cx="850" cy="103" r="1"/><circle cx="265" cy="22" r="1"/><circle cx="312" cy="51" r="1"/><circle cx="359" cy="80" r="1.8"/><circle cx="406" cy="109" r="1"/><circle cx="453" cy="28" r="1"/><circle cx="500" cy="57" r="1"/><circle cx="547" cy="86" r="1.8"/><circle cx="594" cy="115" r="1"/><circle cx="641" cy="34" r="1"/><circle cx="688" cy="63" r="1"/><circle cx="735" cy="92" r="1.8"/><circle cx="782" cy="11" r="1"/><circle cx="829" cy="40" r="1"/><circle cx="876" cy="69" r="1"/><circle cx="291" cy="98" r="1.8"/></g><g fill="#fff095"><circle cx="498" cy="122" r="101" opacity=".18"/><circle cx="498" cy="122" r="83" opacity=".28"/><circle cx="498" cy="122" r="65"/></g>
 <path fill="#fffef1" opacity=".65" d="M220 85q40 -9 66 -7q32 -21 62 0l61 7ZM675 51l45 -6q29 -17 60 0l49 6ZM374 132l54 -6 72 6Z"/>
 ${ridge(168,48,'#98cc83')}${ridge(191,39,'#58ab71')}${ridge(216,29,'#238858')}${town()}
 <g transform="translate(619 96)"><path fill="#4e9260" d="M-110 159V90L0 58H60L124 158Z"/><path fill="#ffefb6" d="M-60 155V75Q-18 70 0 32Q18 70 60 75V155Z"/><path fill="none" stroke="#166448" stroke-width="5" d="M-60 75Q-18 70 0 32Q18 70 60 75M-45 105H45"/><path stroke="#164838" stroke-width="3" d="M0 31V10M-7 18H7"/><circle cy="78" r="13" fill="#166448" stroke="#fff8d9" stroke-width="5"/><use href="#tower" x="-53"/><use href="#tower" x="53"/><path fill="#164838" d="M-12 156V128a12 12 0 0124 0v28ZM-34 156v-28a7 7 0 0114 0v28ZM34 156v-28a7 7 0 00-14 0v28Z"/></g>
@@ -401,8 +483,8 @@ function plot(){
 let {current:c,hourly:h,daily:w}=data[0]
 $('days').innerHTML=w.time.map((t,i)=>'<button aria-pressed="'+(i===selected)+'" onclick="selected='+i+';plot();if(innerWidth<=920)document.getElementById(&quot;previsao&quot;).scrollIntoView()">'+(!archived&&i===0?'Hoje':!archived&&i===1?'Amanhã':day(t,{weekday:'short',day:'2-digit'}).replace('.,',''))+icon(cond(w.weather_code[i])[0])+'<span>'+w.precipitation_probability_max[i]+'%</span><em>'+fmt(w.temperature_2m_min[i])+'°</em><b>'+fmt(w.temperature_2m_max[i])+'°</b></button>').join('')
 $('tabs').innerHTML=['Temperatura','Sensação','Umidade'].map((t,i)=>'<button aria-pressed="'+(metric===i)+'" onclick="metric='+i+';plot()">'+t+'</button>').join('')
-let start=selected*24,vals=h[vars[metric]].slice(start,start+24),lo=Math.min(...vals),hi=Math.max(...vals),X=i=>4+i*4,Y=i=>72-(vals[i]-lo)*47/(hi-lo||1),color=['#00884c','#005c49','#2582ba'][metric],p=vals.map((_,i)=>X(i)*6+','+Y(i)*1.8).join(' ')
-$('plot').innerHTML='<svg viewBox="0 0 600 180" preserveAspectRatio="none"><defs><linearGradient id="grad" x2="0" y2="1"><stop stop-color="'+color+'" stop-opacity=".31"/><stop offset="1" stop-color="'+color+'" stop-opacity="0"/></linearGradient></defs>'+[48,98,148].map(y=>'<path d="M0 '+y+'h600" stroke="#e2ebe5" stroke-dasharray="5 5"/>').join('')+'<polygon points="24,180 '+p+' 576,180" fill="url(#grad)"/><polyline points="'+p+'" fill="none" stroke="'+color+'" stroke-linejoin="round" stroke-width="3"/></svg>'+vals.map((v,i)=>'<button class="tick" style="left:'+X(i)+'%;color:'+color+'" aria-label="'+i+'h '+fmt(v)+units[metric]+'"><span style="top:'+Y(i)+'%">'+(i%4===0||i===23?'<b>'+fmt(v)+units[metric]+'</b>':'')+'</span><small>'+(i%4===0||i===23?i+'h':'')+'</small></button>').join('')+'<output></output>'
+let start=selected*24,vals=h[vars[metric]].slice(start,start+24),lo=Math.min(...vals),hi=Math.max(...vals),X=i=>4+i*4,Y=i=>72-(vals[i]-lo)*47/(hi-lo||1),color=['var(--curve,#00884c)','var(--feels,#005c49)','var(--humid,#2582ba)'][metric],p=vals.map((_,i)=>X(i)*6+','+Y(i)*1.8).join(' ')
+$('plot').innerHTML='<svg viewBox="0 0 600 180" preserveAspectRatio="none"><defs><linearGradient id="grad" x2="0" y2="1"><stop stop-color="'+color+'" stop-opacity=".31"/><stop offset="1" stop-color="'+color+'" stop-opacity="0"/></linearGradient></defs>'+[48,98,148].map(y=>'<path d="M0 '+y+'h600" stroke="var(--grid,#e2ebe5)" stroke-dasharray="5 5"/>').join('')+'<polygon points="24,180 '+p+' 576,180" fill="url(#grad)"/><polyline points="'+p+'" fill="none" stroke="'+color+'" stroke-linejoin="round" stroke-width="3"/></svg>'+vals.map((v,i)=>'<button class="tick" style="left:'+X(i)+'%;color:'+color+'" aria-label="'+i+'h '+fmt(v)+units[metric]+'"><span style="top:'+Y(i)+'%">'+(i%4===0||i===23?'<b>'+fmt(v)+units[metric]+'</b>':'')+'</span><small>'+(i%4===0||i===23?i+'h':'')+'</small></button>').join('')+'<output></output>'
 let out=$('plot').querySelector('output')
 document.querySelectorAll('.tick').forEach((b,i)=>{b.onmouseenter=b.onfocus=b.onclick=()=>out.textContent=i+'h · '+vals[i].toLocaleString('pt-BR')+units[metric]+(metric===2?'':'C')+' · Chuva '+h.precipitation_probability[start+i]+'% · UV '+fmt(h.uv_index[start+i])})
 out.textContent=day(w.time[selected],{day:'numeric',month:'long'})+' · '+w.precipitation_sum[selected].toLocaleString('pt-BR')+' mm de chuva prevista'
